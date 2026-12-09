@@ -307,14 +307,15 @@ def build_plugin(args) -> None:
     else:
         env.setdefault("HOTFIX_GEN_THROW_STUBS", "false")
     stdx_path = Path(env["CANGJIE_STDX_PATH"])
-    env["LD_LIBRARY_PATH"] = os.pathsep.join(
+    lib_path_var = "DYLD_LIBRARY_PATH" if cjc_is_darwin(env) else "LD_LIBRARY_PATH"
+    env[lib_path_var] = os.pathsep.join(filter(None,
         (
             str(PLUGIN_BUILD_DIR),
             str(cjpm_artifact_path(args, env).parent),
             str(stdx_path),
-            env.get("LD_LIBRARY_PATH", ""),
+            env.get(lib_path_var, ""),
         )
-    )
+    ))
 
     build_plugin_artifact(args, env)
     if not args.run_tests:
