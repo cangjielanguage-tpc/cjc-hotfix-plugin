@@ -323,6 +323,9 @@ def build_plugin(args) -> None:
 
     print("------------------------------------------------\nRunning unit tests...\n------------------------------------------------")
     run_plugin_unit_tests(args, env)
+    if args.run_tests == "stub" and cjc_is_darwin(env):
+        print("Skipping stub functional tests on macOS: custom-annotation metadata is unavailable.")
+        return
     failed_tests: list[str] = []
     for compile_level in args.test_compile_level:
         print(
